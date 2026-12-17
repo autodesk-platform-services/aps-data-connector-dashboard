@@ -33,5 +33,10 @@
   "keywords": [],
   "bugs": {
     "url": "https://github.com/autodesk-platform-services/aps-data-connector-dashboard/issues"
+  },
+  "overrides": {
+    "request": {
+      "form-data": "^2.5.4"
+    }
   }
 }
