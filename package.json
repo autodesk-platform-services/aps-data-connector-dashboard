@@ -25,9 +25,8 @@
     "pako": "^1.0.10",
     "powerbi-client": "^2.8.0",
     "request": "^2.88.2",
-    "rimraf": "^3.0.0",
     "route-async": "^1.0.5",
-    "socket.io": "^2.3.0",
+    "socket.io": "^4.8.4",
     "superagent": "^5.1.0"
   },
   "keywords": [],
@@ -36,7 +35,8 @@
   },
   "overrides": {
     "request": {
-      "form-data": "^2.5.4"
+      "form-data": "^2.5.4",
+      "qs": "^6.16.0"
     }
   }
 }

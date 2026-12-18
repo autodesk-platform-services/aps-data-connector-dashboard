@@ -19,8 +19,8 @@
 /////////////////////////////////////////////////////////////////////
 
 const fs = require("fs");
+const path = require("path");
 const fetch = require('node-fetch');
-const rimraf = require('rimraf');
 const readline = require('readline');
 const crypto = require('crypto');
 const pako = require('pako') 
@@ -62,12 +62,10 @@ function socketNotify(topic,message,data){
   } 
 
 async function clearFolder(folder){
-    return new Promise((resolve, reject) => {
-        rimraf(folder+ '/*', function () { 
-            console.log('clear output foler done'); 
-            resolve();
-        }); 
-    }); 
+    const entries = await fs.promises.readdir(folder).catch(() => []);
+    await Promise.all(entries.map(name =>
+        fs.promises.rm(path.join(folder, name), { recursive: true, force: true })));
+    console.log('clear output folder done');
 }  
     
 function randomValueBase64 (len) {
